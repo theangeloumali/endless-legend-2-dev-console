@@ -21,7 +21,7 @@ namespace DevConsole.Ui
         public static readonly Color TextDim = new Color32(0x8B, 0x99, 0xA8, 0xFF);
         public static readonly Color Line = new Color32(0x33, 0x41, 0x52, 0xFF);
 
-        public static GUIStyle Window, Header, Section, Label, Value, Hint, Button, Danger, Tab, TabActive, Toggle, Field;
+        public static GUIStyle Window, Header, Section, Label, Value, Fail, Hint, Button, Danger, Tab, TabActive, Toggle, Field;
 
         private static GUISkin skin;
         private static bool built;
@@ -76,6 +76,11 @@ namespace DevConsole.Ui
 
             Danger = new GUIStyle(Button);
             Danger.normal.textColor = new Color32(0xE8, 0x8C, 0x7A, 0xFF);
+            // brighter on hover: the base red is only 4.4:1 against the Hover background
+            Danger.hover.textColor = new Color32(0xF2, 0xA4, 0x93, 0xFF);
+            Danger.active.textColor = Danger.hover.textColor;
+            Fail = new GUIStyle(Value);
+            Fail.normal.textColor = Danger.normal.textColor;
 
             Tab = Style(skin.button, Panel, TextDim, 12, TextAnchor.MiddleCenter);
             Tab.padding = new RectOffset(6, 6, 7, 7);
