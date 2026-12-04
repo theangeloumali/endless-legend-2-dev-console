@@ -17,7 +17,7 @@ namespace DevConsole.Cheats
 
         public static void SpawnDungeon(int tile, int danger) =>
             Orders.Post(new EditorOrderSpawnDungeonOrSpawnPointAt { TileIndex = tile, DangerLevel = danger },
-                        $"dungeon (danger {danger}) at tile {tile}");
+                        $"dungeon or spawn point (danger {danger}) at tile {tile}");
 
         public static void RemoveDungeon(int tile) =>
             Orders.Post(new EditorOrderRemoveDungeonOrSpawnPointAt { TileIndex = tile }, $"remove dungeon at tile {tile}");

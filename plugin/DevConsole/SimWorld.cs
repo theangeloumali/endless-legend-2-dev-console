@@ -42,6 +42,15 @@ namespace DevConsole
 
         public static object DungeonAt(int tile) => RepositoryItemAt("DungeonRepository", "Dungeons", tile);
 
+        private static readonly Type MapsType = AccessTools.TypeByName("Amplitude.Mercury.Simulation.World+Maps");
+        private static readonly FieldInfo EntityMapField = MapsType == null ? null : AccessTools.Field(MapsType, "EntityMap");
+
+        /// <summary>What the game's entity map records on a tile (burrow, observatory, dungeon…), or null when free.</summary>
+        public static Type OccupantAt(int tile) =>
+            EntityMapField?.GetValue(null) is Amplitude.Mercury.Simulation.EntityMapInfo[] map && tile >= 0 && tile < map.Length && map[tile].IsValid
+                ? map[tile].EntityType
+                : null;
+
         public sealed class EmpireRow
         {
             public int Index;
@@ -121,15 +130,16 @@ namespace DevConsole
         public static List<UnitRow> UnitsOf(object army) =>
             Collection(army, "Units").Select(unit =>
             {
-                var current = PropertyValue(unit, "HealthPoints") is FixedPoint points ? (int)points : 0;
+                // HealthPoints is the maximum; damage only lowers HealthRatio
+                var maximum = PropertyValue(unit, "HealthPoints") is FixedPoint points ? (int)points : 0;
                 var fraction = PropertyValue(unit, "HealthRatio") is FixedPoint r ? (float)(int)(r * 1000) / 1000f : 1f;
                 var name = DefinitionName(unit, "UnitDefinition", "unit");
                 return new UnitRow
                 {
                     Name = Catalog.Units.FirstOrDefault(entry => entry.Name == name)?.Display ?? name,
                     Guid = GuidOf(unit),
-                    Health = current,
-                    MaxHealth = fraction > 0f ? (int)Math.Round(current / fraction) : current,
+                    Health = (int)Math.Round(maximum * fraction),
+                    MaxHealth = maximum,
                 };
             }).ToList();
 

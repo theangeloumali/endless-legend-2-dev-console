@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace DevConsole.Ui
 {
-    /// <summary>Stocks are SET (the orders take an absolute value), resources and eras are added.</summary>
+    /// <summary>Stocks take a target, but the game adds the difference, so a bonus on gains can overshoot it.</summary>
     internal sealed class TabEconomy : ITab
     {
         private readonly Widgets.Dropdown technology = new Widgets.Dropdown("Technology");
@@ -17,7 +17,7 @@ namespace DevConsole.Ui
 
         public void Draw()
         {
-            Widgets.Section("Stocks  (the order sets an absolute value)");
+            Widgets.Section("Stocks  (target value; gain bonuses can push it higher)");
             Widgets.ValueButton("Dust", ref dust, "Set", Economy.SetDust);
             Widgets.ValueButton("Influence", ref influence, "Set", Economy.SetInfluence);
             Widgets.ValueButton("City cap", ref cityCap, "Set", Economy.SetCityCap);

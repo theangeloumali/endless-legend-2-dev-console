@@ -2,6 +2,7 @@ using System.Linq;
 using Amplitude;
 using Amplitude.Mercury.Interop;
 using Amplitude.Mercury.Simulation;
+using Forge.Core;
 
 namespace DevConsole.Cheats
 {
@@ -70,9 +71,9 @@ namespace DevConsole.Cheats
             Orders.Post(new EditorOrderEvolveUnit { UnitGUID = unit.Guid, EvolutionName = new StaticString(evolution) },
                         $"{army.Name}: evolve {unit.Name} into {evolution}");
 
-        public static void Damage(ArmyPick army, int amount) =>
-            Orders.Post(new EditorOrderDamageUnits(army.Guid, army.Units.Select(unit => unit.Guid).ToArray(), amount),
-                        $"{army.Name}: {amount} damage to every unit");
+        public static void Damage(ArmyPick army, int percent) =>
+            Orders.Post(new EditorOrderDamageUnits(army.Guid, army.Units.Select(unit => unit.Guid).ToArray(), GameText.HealthRatio(percent)),
+                        $"{army.Name}: {percent}% damage to every unit");
 
         public static void Destroy(ArmyPick army) =>
             _ = StillThere(army) && Orders.Post(new EditorOrderDestroyArmy { ArmyTileIndex = army.Tile }, $"destroy {army.Name}");

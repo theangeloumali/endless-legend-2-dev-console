@@ -63,7 +63,7 @@ namespace DevConsole.Ui
                            has && chosen != null && !Stale);
 
             Widgets.Section("Combat and movement");
-            Widgets.ValueButton("Damage", ref damage, "Damage every unit", amount => Units.Damage(army, amount), has);
+            Widgets.ValueButton("Damage %", ref damage, "Damage every unit", percent => Units.Damage(army, percent), has);
             GUILayout.BeginHorizontal();
             var ratioOk = Widgets.FloatField("Movement ratio", ref ratio, out var movement, fieldWidth: 80) && movement > 0f;
             Widgets.Button("Set movement", () => Units.SetMovementRatio(army, movement), has && ratioOk, searchLabel: "Movement ratio: Set movement");

@@ -36,9 +36,9 @@ namespace DevConsole.Ui
             GUILayout.BeginHorizontal();
             GUILayout.Label(entry.Turn >= 0 ? "turn " + entry.Turn : string.Empty, Theme.Hint, GUILayout.Width(62));
             var ok = entry.Outcome == EditOutcome.Posted;
-            GUILayout.Label(ok ? "✓" : "✗", ok ? Theme.Value : Theme.Danger, GUILayout.Width(18));
+            GUILayout.Label(ok ? "✓" : "✗", ok ? Theme.Value : Theme.Fail, GUILayout.Width(18));  // a button style's padding clips the mark
             var text = entry.Reason == null ? entry.Label : $"{entry.Label}: {entry.Outcome.ToString().ToLowerInvariant()} ({entry.Reason})";
-            GUILayout.Label(text, Theme.Label);
+            GUILayout.Label(text, Theme.Label, GUILayout.MinWidth(0f));  // a long row clips instead of widening the window
             var previous = GUI.enabled;
             GUI.enabled = previous && entry.Undo != null && !entry.Undone && entry.Session == Sim.Session;
             if (GUILayout.Button(entry.Undone ? "undone" : entry.Undo == null ? "—" : "Undo", Theme.Button, GUILayout.Width(70), GUILayout.Height(22)))

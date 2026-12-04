@@ -8,6 +8,7 @@ using Amplitude.Framework.Localization;
 using Amplitude.Mercury.Interop;
 using Amplitude.Mercury.Simulation;
 using BepInEx.Logging;
+using Forge.Core;
 using HarmonyLib;
 
 namespace DevConsole
@@ -150,10 +151,10 @@ namespace DevConsole
             }
             if (text[0] != '%')
             {
-                return text;
+                return GameText.Plain(text);
             }
             var localized = Services.GetService<ILocalizationService>()?.Localize(text);
-            return string.IsNullOrEmpty(localized) || localized == text ? null : localized;
+            return string.IsNullOrEmpty(localized) || localized == text ? null : GameText.Plain(localized);
         }
 
         public static FixedPoint Units(int value) => (FixedPoint)value;  // op_Implicit applies the x1000 fixed point

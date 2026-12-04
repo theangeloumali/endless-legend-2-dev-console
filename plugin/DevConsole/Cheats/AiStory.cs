@@ -112,7 +112,8 @@ namespace DevConsole.Cheats
             var dungeon = Sim.DungeonAt(tile);
             if (dungeon == null)
             {
-                Orders.Log.LogWarning($"no dungeon on tile {tile}");
+                var occupant = Sim.OccupantAt(tile);  // a spawn point where the terrain refused a dungeon
+                Orders.Log.LogWarning($"no dungeon on tile {tile}{(occupant == null ? string.Empty : $" (it holds a {occupant.Name})")}");
                 return;
             }
             post(Sim.GuidOf(dungeon));

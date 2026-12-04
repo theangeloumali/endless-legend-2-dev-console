@@ -49,7 +49,9 @@ namespace DevConsole.Cheats
 
         private static Replaying replaying;
 
-        public static bool Recording => recording != null;
+        private static bool capturing;
+
+        public static bool Recording => capturing;
 
         public static bool Busy => replaying != null;
 
@@ -73,16 +75,15 @@ namespace DevConsole.Cheats
                 Anchor = relative ? RecipeAnchor.Capital : RecipeAnchor.Absolute,
                 AnchorTile = relative ? capital : -1,
             };
+            RecordedFrom.Clear();
+            capturing = true;
             Orders.Log.LogInfo(relative
                 ? $"recipe: recording relative to the capital at tile {capital}"
                 : "recipe: recording at absolute tiles (no capital yet, or this map's hex layout was not recognised)");
         }
 
-        public static void StopRecording()
-        {
-            recording = null;
-            RecordedFrom.Clear();
-        }
+        /// <summary>Keeps what was captured so it can still be saved; a new recording or a save discards it.</summary>
+        public static void StopRecording() => capturing = false;
 
         public static void Save(string name)
         {
@@ -95,7 +96,9 @@ namespace DevConsole.Cheats
             var path = System.IO.Path.Combine(Folder, FileName(recording.Name) + ".json");
             File.WriteAllText(path, RecipeCodec.Write(recording));
             Orders.Log.LogInfo($"recipe saved: {path} ({recording.Steps.Count} steps)");
-            StopRecording();
+            capturing = false;
+            recording = null;
+            RecordedFrom.Clear();
         }
 
         public static List<Listing> List()
@@ -206,7 +209,7 @@ namespace DevConsole.Cheats
 
         private static void Capture(EditEntry entry)
         {
-            if (recording == null || entry.Origin != EditOrigin.User || entry.Outcome != EditOutcome.Posted
+            if (!capturing || recording == null || entry.Origin != EditOrigin.User || entry.Outcome != EditOutcome.Posted
                 || entry.Record == null || entry.Record.Unrecordable)
             {
                 return;

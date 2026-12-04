@@ -19,9 +19,11 @@ namespace DevConsole.Ui
                          () => { if (Recipes.Recording) Recipes.StopRecording(); else Recipes.StartRecording(); }));
             Widgets.Hint(Recipes.Recording
                 ? $"{Recipes.RecordedSteps} edits captured. Every edit the game accepts is saved; undos and entity-specific edits (heroes, seats, dungeons) are left out."
-                : "While recording, every edit the game accepts is captured. Tiles are stored relative to your capital, so the recipe lands in the same shape on any map.");
+                : Recipes.RecordedSteps > 0
+                    ? $"{Recipes.RecordedSteps} edits captured and not saved yet. Save them, or start again to discard them."
+                    : "While recording, every edit the game accepts is captured. Tiles are stored relative to your capital, so the recipe lands in the same shape on any map.");
             name = Widgets.TextRow("Save as", name);
-            Widgets.Button("Save recipe", () => { Recipes.Save(name); saved = null; }, Recipes.Recording && Recipes.RecordedSteps > 0);
+            Widgets.Button("Save recipe", () => { Recipes.Save(name); saved = null; }, Recipes.RecordedSteps > 0);
 
             Widgets.Section("Saved recipes");
             if (Recipes.Busy)

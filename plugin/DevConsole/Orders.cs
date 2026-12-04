@@ -60,8 +60,23 @@ namespace DevConsole
         private static readonly MethodInfo Validate =
             AccessTools.Method(AccessTools.TypeByName("Amplitude.Mercury.Simulation.EditorOrderProcessors"), "ValidateOrder");
 
+        /// <summary>The game checks these spawns only against their own kind: onto any other occupant a burrow
+        /// crashes the session and an observatory overwrites the tile's entry.</summary>
+        private static int? SpawnTile(EditorOrder order) => order switch
+        {
+            EditorOrderSpawnBurrowAt burrow => burrow.TileIndex,
+            EditorOrderSpawnObservatoryAt observatory => observatory.TileIndex,
+            _ => (int?)null,
+        };
+
         private static bool Allowed(EditorOrder order, string what, EditOrigin origin)
         {
+            if (SpawnTile(order) is int tile && Sim.OccupantAt(tile) is Type occupant)
+            {
+                log.LogWarning($"{what}: tile {tile} already holds a {occupant.Name}");
+                Raise(order, what, origin, EditOutcome.Rejected, $"tile holds a {occupant.Name}");
+                return false;
+            }
             if (Validate == null)
             {
                 return true;  // no validator on this build: post and let the game decide
@@ -72,8 +87,8 @@ namespace DevConsole
                 {
                     return true;
                 }
-                log.LogWarning($"{what}: the game rejected this — not valid here (terrain, ownership or a faction ability)");
-                Raise(order, what, origin, EditOutcome.Rejected, "not valid here");
+                log.LogWarning($"{what}: the game rejected this in the current state (tile, owner, an empty queue or already done)");
+                Raise(order, what, origin, EditOutcome.Rejected, "not allowed right now");
                 return false;
             }
             catch (Exception exception)

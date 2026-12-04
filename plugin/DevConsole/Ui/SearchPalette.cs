@@ -82,7 +82,7 @@ namespace DevConsole.Ui
         private void Row(Command command, bool isSelected)
         {
             GUILayout.BeginHorizontal();
-            var marker = command.RunAtTile != null ? "⌖ " : command.Destructive ? "⚠ " : string.Empty;
+            var marker = command.RunAtTile != null ? "[map] " : command.Destructive ? "[!] " : string.Empty;  // ⌖ and ⚠ are not in the game font
             var previous = GUI.enabled;
             GUI.enabled = previous && command.Enabled;
             if (GUILayout.Button(marker + command.Label, isSelected ? Theme.TabActive : Theme.Button, GUILayout.Height(26)))
