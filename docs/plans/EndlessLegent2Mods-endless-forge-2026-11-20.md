@@ -174,15 +174,16 @@
 
 ## Phase ledger
 
-- [ ] Phase 0: Baseline on game 1.0.239 (compiles against 1.0.239; in-game smoke batched, see Status). **2h with Claude | 4h without** — built; in-game check pending
-- [ ] Phase 1: `Forge.Core` library. **4h | 10h** — built; in-game check pending
-- [ ] Phase 2: Shell v2 (command registry, 14 tabs, search, edit log, self-check, input guard). **7h | 18h** — built; in-game check pending
-- [ ] Phase 3: World › Places (23 commands; Build foundation moved to Settlements). **5h | 12h** — built; in-game check pending
-- [ ] Phase 4: Settlements tab (9 commands + Build foundation). **4h | 10h** — built; in-game check pending
-- [ ] Phase 5: Units tab (7 commands). **5h | 12h** — built; in-game check pending
-- [ ] Phase 6: AI & Story tab (20 commands; `EditorOrderPolicyRule` is an order filter, not a command). **6h | 16h** — built; in-game check pending
-- [ ] Phase 7: Undo and Recipes. **6h | 16h** — built; in-game check pending
+- [x] Phase 0: Baseline on game 1.0.239 (compiles against 1.0.239; in-game smoke batched, see Status). **2h with Claude | 4h without** — built; in-game check passed on 1.0.246 (2026-12-04)
+- [x] Phase 1: `Forge.Core` library. **4h | 10h** — built; in-game check passed on 1.0.246 (2026-12-04)
+- [x] Phase 2: Shell v2 (command registry, 14 tabs, search, edit log, self-check, input guard). **7h | 18h** — built; in-game check passed on 1.0.246 (2026-12-04)
+- [x] Phase 3: World › Places (23 commands; Build foundation moved to Settlements). **5h | 12h** — built; in-game check passed on 1.0.246 (2026-12-04)
+- [x] Phase 4: Settlements tab (9 commands + Build foundation). **4h | 10h** — built; in-game check passed on 1.0.246 (2026-12-04)
+- [x] Phase 5: Units tab (7 commands). **5h | 12h** — built; in-game check passed on 1.0.246 (2026-12-04)
+- [x] Phase 6: AI & Story tab (20 commands; `EditorOrderPolicyRule` is an order filter, not a command). **6h | 16h** — built; in-game check passed on 1.0.246 (2026-12-04)
+- [x] Phase 7: Undo and Recipes. **6h | 16h** — built; in-game check passed on 1.0.246 (2026-12-04)
 - [ ] Phase 8: Release and settle (tests, /simplify, docs, code review done; in-game checks, screenshots and E2E video wait for Angelo's go-ahead to launch the game) (tests, /simplify, review, Codex, E2E video, vault, checklist). **7h | 16h**
+  - In-game check 2026-12-04 on 1.0.246: self-check 562/562; every tab exercised. Fixed in 6912d5b: occupied-tile burrow crash, damage as % of max health, HP readout, link tags in names, recipe Stop keeping steps, font-safe markers, log rows widening the window, rejection and dungeon wording. Confirmed from code only: AI-army orders carry the army's EmpireIndex, and Clear dungeon (the test tiles took spawn points, not dungeons).
 
 **Total: 46h with Claude | 114h without (60% saved).** The proposal estimated 30h / 80h for Forge before the code was read. The increase covers the input guard, registering the existing tabs' buttons as commands so search covers them, the self-check, and the Phase 0 re-verification on 1.0.239. The figures include the 50% buffer for unexplored game code from your estimation guidelines.
 
